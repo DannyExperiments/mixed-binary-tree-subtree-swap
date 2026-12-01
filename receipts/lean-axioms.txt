@@ -1,0 +1,4 @@
+'MixedTrees.avoidsTransform' depends on axioms: [propext]
+'MixedTrees.rightEdgesTransform' depends on axioms: [propext]
+'MixedTrees.sizeTransform' depends on axioms: [propext]
+'MixedTrees.transformInvolution' depends on axioms: [propext]

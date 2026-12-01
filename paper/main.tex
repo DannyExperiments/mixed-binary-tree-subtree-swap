@@ -1,0 +1,37 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{A subtree bijection for two mixed binary tree patterns}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}Two mixed patterns with preorder permutation 31245 have equinumerous avoidance classes. Swapping the children at selected vertices gives an explicit bijection preserving both tree size and the number of right edges.\end{abstract}
+\maketitle
+\section{Patterns}
+A plane binary tree may have an absent child on either side. In its canonical search-tree labeling the labels occur in increasing inorder. Gregor, M\"utze and Namrata ask for a bijection between trees avoiding the mixed patterns $A=(31245,0\text{-}1\text{-})$ and $B=(31245,1\text{-}0\text{-})$ \cite{source}. Each pattern has two arms, each ending in a descent into a right subtree. At the top vertex of $A$ the left arm may begin anywhere on its prescribed side, but the right arm must begin at the right child. For $B$ the two adjacency requirements are reversed.
+\begin{theorem}
+For every size there is a bijection between the two avoidance classes preserving the number of right edges.
+\end{theorem}
+\begin{proof}
+Assign type 0 to a subtree containing no right edge, including the empty tree. Type 2 means its root has a right child, and type 1 means it contains a right edge elsewhere but its root has no right child.
+At a vertex with subtrees $(L,R)$, the presence of $A$ with that highest vertex says that $L$ contains a right edge and the root of $R$ has a right child. Necessity follows by taking the first step of each terminal right descent. Conversely, the endpoints of any right edge in $L$ and the endpoints of the root right edge in $R$ supply both arms. The same argument reverses the two tests for $B$. Hence $A$ forbids exactly the ordered type pairs $(1,2),(2,2)$ at any vertex, while $B$ forbids $(2,1),(2,2)$.
+Fix the empty tree. On a nonempty $A$-avoider apply the map recursively to its children, swapping the resulting children exactly when the input types are $(2,1)$. Inductively the resulting children avoid $B$ and preserve types and emptiness. The exceptional pair becomes $(1,2)$ and all other allowed pairs are already $B$-legal. Thus the whole tree avoids $B$. Both children in a swap are nonempty. The indicator of a right child at the parent is therefore preserved. Adding this indicator to the two child right-edge counts proves preservation of the statistic, and together these facts preserve the parent's type. Tree size and emptiness are also preserved.
+On $B$-avoiders perform the reverse recursion, swapping exactly $(1,2)$. Preservation of child types lets the reverse operation recognize precisely the forward swaps. Induction on size proves both compositions are the identity. Canonical relabeling transfers the map to binary search trees.
+\end{proof}
+\section{Example and scope}
+Take a left child with a right child and a right subtree consisting of a root with a left child that itself has a right child. These subtrees have types $(2,1)$. Exchanging them preserves both right edges inside the children and the right edge at the parent. The generating tables in \cite{source} previously agreed on small sizes; a two-sided recursive map supplies the all-size conclusion.
+
+\section*{Verification and disclosure}
+The proof and prior-work comparison were reviewed internally with AI assistance.
+The accompanying Lean file verifies the recursive tree involution and preservation of size and right-edge count for the encoded avoidance predicates. The finite checks are diagnostics.
+The paper has not undergone external peer review.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,5 @@
+name = "mixed_binary_tree_subtree_swap"
+version = "1.0.0"
+defaultTargets = ["Supporting"]
+[[lean_lib]]
+name = "Supporting"
